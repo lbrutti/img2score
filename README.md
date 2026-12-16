@@ -15,18 +15,41 @@ This sets up [copista](https://github.com/kobimusic/copisteria), the main reader
 Python, PyTorch and the weights, at fixed and checked versions). It changes nothing in your other Python setups.
 The versions of PyTorch and numpy are the last for Intel Macs; the installer has only been run on one.
 
-Then in MuseScore: **Home > Plugins > Import scanned score (PDF) > Enable**. It appears in the **Plugins** menu.
-Keep this folder where it is: the plugin runs the reader from here. If you move it, run `install.sh` again.
+Then enable the plugin in MuseScore (see below). Keep this folder where it is: the plugin runs the reader from here.
+If you move it, run `install.sh` again.
 
-## Use
+## How to use it
 
-1. **Choose file…**, and the pages if you do not want them all.
-2. Tick **tablature** or **chord names** if the score has them.
-3. **Read score**. The most accurate reading takes about 3 to 5 minutes a page, the quick draft about 20 seconds
-   (measured on a 4-core Intel Mac).
+**1. Enable the plugin (once).** In MuseScore, go to **Home > Plugins**, click **Import scanned score (PDF)** and
+choose **Enable**. It then appears in the **Plugins** menu.
 
-Notes in **orange** are in bars to check against the scan. **Remove colours** clears them when you are done.
-Then save the score as usual.
+![The plugin under Enabled in MuseScore's Plugins page](imgs/1-enable.png)
+
+**2. Open it** from the **Plugins** menu, and click **Choose file…** to pick a scanned PDF, or a PNG, JPEG or TIFF image.
+
+![The plugin's window before a file is chosen](imgs/2-dialog.png)
+
+**3. Set the options.**
+
+- **Pages:** leave it empty for all pages, or write which ones, for example `1-3,5`.
+- **Text language:** the language of titles and other text on the page.
+- **Reading:** *Most accurate (slower)* takes about 3 to 5 minutes a page. *Quick draft (notes only)* takes about
+  20 seconds a page, but it is less accurate, reads no text or chord names, and can leave out bars of rest.
+  (Times measured on a 4-core Intel Mac.)
+- Tick **guitar tablature** and **chord names** if the score has them.
+- **Colour the bars that need checking** is on by default; leave it on.
+
+![The window with a PDF chosen, page 13, tablature and chord names ticked](imgs/3-options.png)
+
+**4. Click Read score.** A bar shows the progress. **Stop** cancels the reading.
+
+![The reading in progress: "Checking page 1 of 1…"](imgs/4-reading.png)
+
+**5. Check the result.** The score opens as a new tab. The message says how many bars were read and which ones need
+checking; their notes are **orange**. Compare those bars with the scan and correct them, then click
+**Remove colours** and save the score as usual.
+
+![The score opened in MuseScore, with the second bar in orange and the message "Read 2 bars. 1 need checking: 2."](imgs/5-result.png)
 
 ## How it reads
 
