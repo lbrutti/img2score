@@ -1,0 +1,7 @@
+# Tested together. PyTorch 2.2.2 is the last version for Intel Macs; it needs numpy 1.
+numpy==1.26.4
+torch==2.2.2
+torchvision==0.17.2
+opencv-python-headless==4.11.0.86
+scipy==1.17.1
+pillow==13.0.0
