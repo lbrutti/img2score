@@ -1,7 +1,7 @@
 # Import scanned score: a MuseScore 4 plugin
 
 Opens a scanned PDF (or PNG, JPEG, TIFF) of printed sheet music as an editable MuseScore score.
-Everything runs on this computer; nothing is uploaded.
+Everything runs locally on your computer; nothing is uploaded.
 
 ## Install
 
