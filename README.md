@@ -5,7 +5,7 @@ Everything runs on this computer; nothing is uploaded.
 
 ## Install
 
-You need [MuseScore 4](https://musescore.org) (written for and tested on 4.7.7, macOS),
+**macOS only for now** (see [Platforms](#platforms)). You need [MuseScore 4](https://musescore.org) (written for and tested on 4.7.7),
 [Audiveris](https://github.com/Audiveris/audiveris/releases) in Applications, and
 [conda](https://conda-forge.org/download).
 
@@ -88,6 +88,31 @@ orchestral scores, songs with several verses, old engravings, handwriting.
 | `engine/recover.py` | rebuilding bars with a lost voice |
 | `engine/check.py` | making sure MuseScore opens the result |
 | `tests/` | `python3 -m unittest discover tests`; `accuracy.py` scores a reading against a key |
+
+## Platforms
+
+**macOS only for now.** It has been run on one Intel Mac (macOS 14, MuseScore 4.7.7). Apple Silicon Macs should work
+(the pinned PyTorch has builds for them) but have not been tried.
+
+The reading logic is plain Python and the readers it uses run on Linux and Windows too, so a port is mostly about the
+places below. Contributions are welcome; please say on which system you tested.
+
+| Where | What ties it to macOS | Linux | Windows |
+|---|---|:-:|:-:|
+| `engine/img2score.py` (`AUDIVERIS`), `engine/check.py` (`MUSESCORE`) | Default paths are macOS app bundles. Both can be set by environment variable, but the plugin's launcher sets neither. | needs work | needs work |
+| `install.sh`, the `.runtime/img2score` launcher it writes | bash. MuseScore on Windows cannot start a bash launcher: it would need a PowerShell installer writing a `.bat` launcher. | works | needs work |
+| `tool()` in `engine/img2score.py` | Looks for poppler in `env/bin`; conda puts it in `env\Library\bin` on Windows. | works | needs work |
+| `stop()` in `engine/img2score.py` | Cancels with `os.killpg`, which Windows lacks. | works | needs work |
+| `plugin/ImportScannedScore.qml`, the file-URL to path conversion | Removing `file://` leaves `/C:/…` on Windows. | works | needs work |
+| `install.sh`, plugin folder | Defaults to `~/Documents/MuseScore4/Plugins`; can differ on Linux (set `MUSESCORE_PLUGINS`). | check | works |
+
+## Contributing
+
+1. Fork, make a branch, and run `python3 -m unittest discover tests` (needs only `pip install -r tests/requirements.txt`).
+2. If a change affects what is read, measure accuracy before and after with `tests/accuracy.py` (see
+   [CLAUDE.md](CLAUDE.md)) and put the figures in the pull request.
+3. Open a pull request against `main`. The tests run on macOS and Linux; a pull request is merged once they pass and
+   the maintainer approves it.
 
 ## License
 
