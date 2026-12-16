@@ -129,6 +129,11 @@ class Reading:
     def __init__(self, name, scores, omr=None):
         """``omr``: Audiveris's own file for the page, from which lost voices can be recovered."""
         self.name, self.scores, self.page = name, scores, None
+        for s in scores:                         # Audiveris writes divisions 0 when it finds no notes on a page
+            for a in s.iter("attributes"):
+                for d in a.findall("divisions"):
+                    if not (d.text or "").strip().isdigit() or int(d.text) <= 0:
+                        a.remove(d)
         # tablature comes as a part with nothing, or next to nothing, in it
         self.kept = [[i for i, p in enumerate(s.findall("part")) if not _bare(p)] for s in scores]
         for s, kept in zip(scores, self.kept):

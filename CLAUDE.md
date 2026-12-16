@@ -14,6 +14,11 @@ python3 -m unittest discover tests            # unit tests; need only: pip insta
 python3 tests/accuracy.py key.json out/*.musicxml   # score a reading against an answer key (needs lxml)
 ```
 
+**Debugging a failed import:** the plugin's job folders are `$TMPDIR/img2score-<ms>` (newest = last run). Each holds
+`status.json`, `error.log` (traceback of an unexpected error), the extracted `pageNNN-*.png`, `copista-*.musicxml`,
+and per treatment `pNNN-<treatment>/` with Audiveris's `page.mxl`, `page.omr` and log. Rerun the engine on the extracted
+page image to reproduce; replaying `fuse.fuse` on the saved readings is much faster than a full run.
+
 CI (`.github/workflows/tests.yml`) runs the unit tests on macOS and Linux with `MUSESCORE` and `AUDIVERIS` pointing
 nowhere. Keep tests independent of MuseScore, Audiveris, copista and PyTorch.
 
@@ -46,6 +51,8 @@ nowhere. Keep tests independent of MuseScore, Audiveris, copista and PyTorch.
   must ignore them; they are also the trace of a missed note.
 - **copista sometimes drops whole bars of rest**, which shifts every later bar. The accurate mode restores them; the
   quick draft can't.
+- **Audiveris writes `<divisions>0</divisions>`** when a treatment leaves it nothing to read (empty bars, no clef).
+  `Reading` drops invalid divisions on load; every duration calculation divides by it.
 - **Interleaved voices** (two voices in one staff) are where both readers fail most. Those bars must end up marked.
 
 ## Measuring accuracy

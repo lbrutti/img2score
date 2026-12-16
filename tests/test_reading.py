@@ -299,6 +299,12 @@ class TwoReaders(unittest.TestCase):
         out, marked, _, _ = fuse.fuse(self.read(score(GOOD)), self.read(score(GOOD)), [R.Reading("x", [])], None)
         self.assertEqual((len(out.bars), marked), (4, []))
 
+    def test_empty_reading_with_divisions_zero_is_harmless(self):
+        blank = self.read(score([""], div=0, clef=False))      # as Audiveris writes a page it could not read
+        other = self.read(score(["C2 D2 E4", "F4 A4"]))         # disagrees, so bar 2 is looked at note by note
+        out, marked, _, _ = fuse.fuse(self.read(score(["C2 D2 E4", "F4 G4"])), None, [blank, other], None)
+        self.assertEqual((len(out.bars), marked), (2, [1]))
+
     def test_first_reader_failing_keeps_the_second(self):
         out, _, _, _ = fuse.fuse(None, None, [self.read(score(GOOD))], None)
         self.assertEqual(len(out.bars), 4)

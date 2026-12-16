@@ -307,7 +307,9 @@ def main():
         return 1
     except Exception as e:
         traceback.print_exc()
-        status.say(f"unexpected problem ({type(e).__name__}: {e}).", 1.0, "error")
+        log = Path(a.job) / "error.log"              # the plugin shows no console: keep the details for a report
+        log.write_text(traceback.format_exc())
+        status.say(f"unexpected problem ({type(e).__name__}: {e}). Details are in {log}.", 1.0, "error")
         return 2
     return 0
 
